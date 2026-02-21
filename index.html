@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Stable A-Frame -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <!-- Local aframe-ar -->
+    <script src="./aframe-ar-main/dist/aframe-ar.min.js"></script>
+    <title>MarkLess</title>
+</head>
+<body>
+    <script>
+
+<!-- Wig selection buttons -->
+<div class="wig-menu">
+  <button onclick="selectWig('w1')">Wig 1</button>
+  <button onclick="selectWig('w2')">Wig 2</button>
+  <button onclick="selectWig('w3')">Wig 3</button>
+  <button onclick="selectWig('w4')">Wig 4</button>
+  <button onclick="selectWig('w5')">Wig 5</button>
+</div>
+      function showMessage(message){
+        let hud = document.querySelector("#hud");
+        hud.setAttribute('value', message);
+      }
+
+        AFRAME.registerComponent('ar-logic',{
+            init: function(){
+                showMessage('ar-logic running');
+            },
+            tick : function(){
+              let cam = document.querySelector("#cam");
+              if(!cam){return;}
+              showMessage('cam detected');
+              let collision = cam.components.raycaster.getIntersection(this.el);
+              if(!collision){return;}
+              showMessage('Occured collision' + collision.point.x.toFixed(2) + " " + collision.point.z.toFixed(2));
+              let circle = document.querySelector("#circle");
+              circle.setAttribute('position', collision.point);
+            }
+        });
+
+        window.addEventListener('touchstart', function(){
+          let box = document.querySelector("#box");
+          let circle = document.querySelector("#circle");
+          let pos = circle.getAttribute('position');
+
+          box.setAttribute('position', pos);
+        });
+
+    </script>
+
+
+    <a-scene ar ar-logic>
+        <a-camera id="cam" ar-raycaster raycaster="objects:none;">         
+        </a-camera>
+    
+        <a-ring
+          id="circle"
+          rotation="-90 0 0"
+          radius-inner="0.01"
+          radius-outer="0.02">
+        </a-ring>
+    
+    </a-scene>
+
+  <!-- Head Tracking Anchor -->
+  <a-entity mindar-face-target="anchorIndex: 10">
+
+    <!-- Wig 1 -->
+    <a-gltf-model id="w1" class="wig"
+      src="./model/w1.glb"
+      scale="0.8 0.8 0.8"
+      position="0 0.15 0"
+      visible="true">
+    </a-gltf-model>
+
+    <!-- Wig 2 -->
+    <a-gltf-model id="wig2" class="wig"
+      src="./model/wig2.glb"
+      scale="0.8 0.8 0.8"
+      position="0 0.15 0"
+      visible="false">
+    </a-gltf-model>
+
+    <!-- Wig 3 -->
+    <a-gltf-model id="wig3" class="wig"
+      src="./model/wig3.glb"
+      scale="0.8 0.8 0.8"
+      position="0 0.15 0"
+      visible="false">
+    </a-gltf-model>
+
+    <!-- Wig 4 -->
+    <a-gltf-model id="wig4" class="wig"
+      src="./model/wig4.glb"
+      scale="0.8 0.8 0.8"
+      position="0 0.15 0"
+      visible="false">
+    </a-gltf-model>
+
+    <!-- Wig 5 -->
+    <a-gltf-model id="wig5" class="wig"
+      src="./model/wig5.glb"
+      scale="0.8 0.8 0.8"
+      position="0 0.15 0"
+      visible="false">
+    </a-gltf-model>
+
+  </a-entity>
+
+</body>
+</html>
